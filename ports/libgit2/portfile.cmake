@@ -45,6 +45,12 @@ vcpkg_check_features(
         tools   BUILD_CLI
 )
 
+if(VCPKG_TARGET_IS_IOS)
+    set(LIBGIT_EXTRA_C_FLAGS "-Wno-incompatible-pointer-types")
+else()
+    set(LIBGIT_EXTRA_C_FLAGS "")
+endif()
+
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS
@@ -57,7 +63,7 @@ vcpkg_cmake_configure(
         "-DPKG_CONFIG_EXECUTABLE=${PKGCONFIG}"
         -DCMAKE_DISABLE_FIND_PACKAGE_GSSAPI:BOOL=ON
         -DUSE_WINHTTP=OFF
-        -DCMAKE_C_FLAGS="-Wno-incompatible-pointer-types"
+        -DCMAKE_C_FLAGS=${LIBGIT_EXTRA_C_FLAGS}
         ${GIT2_FEATURES}
     OPTIONS_DEBUG
         -DBUILD_CLI=OFF
