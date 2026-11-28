@@ -5,8 +5,8 @@ include(vcpkg_common_functions)
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO edo9300/discord-rpc
-    REF 1291afe7a7a466695e5db8c277c6c6d4ac9316a6
-    SHA512 9f8163a18d4a70ebc403e6e3ac4b1f844f8a9506c1920cd02de3d5009e9ab7a7d4ab29b0153fcab1b293d1e3719938a484e9068fa89261c5bd6288c3f169963c
+    REF eeedcfced6751b4025100bbc89808f2987d48934
+    SHA512 253094644a31dd9253b155f96408cd1e7adbb502ab5382cce2acf52b70bcdbe72a8915a658f3d39f5d0a7e4c4120f6fb2939b1f334ed1597ff0044c0654a1bbb
     HEAD_REF master
     PATCHES disable-downloading.patch
 )
@@ -36,3 +36,4 @@ file(REMOVE_RECURSE ${CURRENT_PACKAGES_DIR}/debug/include)
 file(INSTALL "${SOURCE_PATH}/LICENSE" DESTINATION "${CURRENT_PACKAGES_DIR}/share/discord-rpc-payload" RENAME "copyright")
 
 vcpkg_copy_pdbs()
+vcpkg_fixup_pkgconfig()
