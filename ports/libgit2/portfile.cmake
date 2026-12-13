@@ -1,8 +1,8 @@
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO libgit2/libgit2
-    REF v1.8.5
-    SHA512 5987e16b17d3ed7088a6310927d5a5d334357c2d074daf7c0bfe8492184b8787f7f861fb04d3f2d72df0319db4b226466a27b11eed6aaf785238c6dee21f5054
+    REF v1.8.7
+    SHA512 feee134f71bf3f9c6907b829e7f17169e8a16a3bbe24ddb13e1bdd663069c13ae9cedf9db88bb57e0ca70e5bd0d54aa8429f4a835a6394519c931ebf05222f83
     HEAD_REF main
     PATCHES
         c-standard.diff # for 'inline' in system headers
@@ -14,6 +14,7 @@ vcpkg_from_github(
         cctools-libs.patch
         win2k-utf.patch
         winnt-getsystemtimes.patch
+        winnt-link-to-schannel.patch
         winxp-gettickcount.patch
         winxp-path.patch
         winxp-tls.patch
