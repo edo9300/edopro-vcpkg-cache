@@ -1,8 +1,8 @@
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO libgit2/libgit2
-    REF v1.8.7
-    SHA512 feee134f71bf3f9c6907b829e7f17169e8a16a3bbe24ddb13e1bdd663069c13ae9cedf9db88bb57e0ca70e5bd0d54aa8429f4a835a6394519c931ebf05222f83
+    REF v1.8.8
+    SHA512 40fb651b871514bcb6a32f11775f3afae21dba265b51dab4c0d2f30838f70c20c9a38bbffe8f7d454a227dbe8cbdd222f21712d294b682fdbd6465faa56ad0d3
     HEAD_REF main
     PATCHES
         c-standard.diff # for 'inline' in system headers
@@ -47,9 +47,7 @@ vcpkg_check_features(
 )
 
 if(VCPKG_TARGET_IS_IOS)
-    set(LIBGIT_EXTRA_C_FLAGS "-Wno-incompatible-pointer-types")
-else()
-    set(LIBGIT_EXTRA_C_FLAGS "")
+    set(LIBGIT_EXTRA_C_FLAGS "-DCMAKE_C_FLAGS=-Wno-incompatible-pointer-types")
 endif()
 
 vcpkg_cmake_configure(
@@ -64,7 +62,7 @@ vcpkg_cmake_configure(
         "-DPKG_CONFIG_EXECUTABLE=${PKGCONFIG}"
         -DCMAKE_DISABLE_FIND_PACKAGE_GSSAPI:BOOL=ON
         -DUSE_WINHTTP=OFF
-        -DCMAKE_C_FLAGS=${LIBGIT_EXTRA_C_FLAGS}
+        ${LIBGIT_EXTRA_C_FLAGS}
         ${GIT2_FEATURES}
     OPTIONS_DEBUG
         -DBUILD_CLI=OFF
