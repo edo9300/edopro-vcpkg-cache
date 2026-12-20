@@ -54,6 +54,9 @@ vcpkg_check_features(OUT_FEATURE_OPTIONS none # only using the script-mode side-
 
 if(VCPKG_TARGET_IS_WINDOWS)
     set(SQLITE_OS_WIN "1")
+	if(VCPKG_TARGET_ARCHITECTURE MATCHES "x86")
+        set(SQLITE_4_BYTE_ALIGNED_MALLOC "1")
+	endif()
     if(VCPKG_TARGET_IS_UWP)
         set(SQLITE_OS_WINRT "1")
     endif()
